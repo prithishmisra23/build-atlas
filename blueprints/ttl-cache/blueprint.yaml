@@ -1,0 +1,21 @@
+id: ttl-cache
+title: Build a TTL and LRU cache
+summary: A bounded in-memory cache needs predictable expiration and eviction without allowing unbounded growth.
+difficulty: beginner
+topics:
+  - caching
+  - data structures
+  - concurrency
+estimated_hours: 4
+prerequisites:
+  - Python fundamentals
+deliverables:
+  - A working local implementation
+  - Deterministic automated tests
+  - Documented limitations and threat model
+verification:
+  - Automated tests pass
+  - Invalid and boundary inputs are handled
+  - Limitations are documented
+reference_implementation: true
+status: reference-implementation
