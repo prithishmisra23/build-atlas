@@ -136,6 +136,9 @@ If this helps you build better software, **star the repository** so other develo
 - [Verification levels](docs/VERIFICATION_LEVELS.md)
 - [Security model](docs/SECURITY_MODEL.md)
 - [Security reporting policy](SECURITY.md)
+- [Blueprint review rubric](docs/REVIEW_RUBRIC.md)
+- [Contributor checklist](docs/CONTRIBUTOR_CHECKLIST.md)
+- [Project self-assessment](docs/SELF_ASSESSMENT.md)
 
 A documented blueprint is not automatically a verified implementation. Build Atlas distinguishes structural validation, passing tests, reproducible setup and maintainer review. Check the stated verification level before relying on a project.
 
