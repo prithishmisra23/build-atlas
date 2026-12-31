@@ -33,45 +33,36 @@ Most project lists stop at an idea. Tutorials often hide the engineering decisio
 | Project | What you'll learn | Level | Status |
 |---|---|---:|---|
 | [URL Shortener](blueprints/url-shortener/) | HTTP, SQL, redirects, input validation | Beginner | Runnable reference |
+| [Sliding-Window Rate Limiter](blueprints/rate-limiter/) | Algorithms, atomic writes, HTTP 429, concurrency | Intermediate | Runnable reference |
 | [Background Job Queue](blueprints/job-queue/) | Workers, retries, idempotency, delivery semantics | Intermediate | Blueprint |
 | [Document Q&A / RAG](blueprints/document-qa/) | Ingestion, chunking, retrieval, evaluation | Intermediate | Blueprint |
 
-The URL shortener includes a runnable Python + SQLite implementation, tests, Docker setup, architecture notes and a threat model. The other projects currently provide structured build specifications; they are not represented as completed implementations.
+The URL shortener and rate limiter include runnable Python + SQLite implementations and tests. The job queue and document Q&A currently provide structured build specifications; they are not represented as completed implementations.
 
 ## Try it in 60 seconds
 
 You need Python 3.10+.
 
-```bash
-git clone https://github.com/prithishmisra23/build-atlas.git
-cd build-atlas
+    git clone https://github.com/prithishmisra23/build-atlas.git
+    cd build-atlas
+    python -m atlas.cli list blueprints
+    python -m atlas.cli validate blueprints
 
-# Browse the catalogue
-python -m atlas.cli list blueprints
+Run the URL shortener:
 
-# Check blueprint structure
-python -m atlas.cli validate blueprints
+    cd examples/url-shortener
+    python app.py
 
-# Run the URL shortener example
-cd examples/url-shortener
-python app.py
-```
+Run the rate limiter:
 
-In another terminal:
+    cd examples/rate-limiter
+    python app.py --limit 5 --window 60
 
-```bash
-curl -X POST http://127.0.0.1:8000/api/links \
-  -H "Content-Type: application/json" \
-  -d '{"url":"https://example.com"}'
-```
+Test the examples from their respective directories:
 
-Run the tests:
+    python -m unittest -v
 
-```bash
-python -m unittest discover -s tests -v
-```
-
-The example is for local learning. Do not expose it publicly without adding authentication, rate limiting, abuse controls, TLS, monitoring and operational safeguards. See its [security notes](examples/url-shortener/SECURITY-NOTES.md).
+The examples are for local learning. Do not expose them publicly without adding appropriate authentication, rate limiting, abuse controls, TLS, monitoring and operational safeguards. Read each example's security notes and threat model.
 
 ## How a Build Atlas project works
 
@@ -79,28 +70,25 @@ Every blueprint follows the same structure:
 
 | File | What it answers |
 |---|---|
-| `blueprint.yaml` | What is this project, and what does it require? |
-| `problem.md` | Who has the problem, and why does it matter? |
-| `product-spec.md` | What exactly should be built? |
-| `architecture.md` | How should the system work? |
-| `implementation.md` | What order should you build it in? |
-| `verification.md` | How do you know it works? |
-| `failure-lab.md` | What breaks, and how do you debug it? |
-| `extensions.md` | How can you take it further? |
-| `ship-checklist.md` | What must be checked before shipping? |
+| blueprint.yaml | What is this project, and what does it require? |
+| problem.md | Who has the problem, and why does it matter? |
+| product-spec.md | What exactly should be built? |
+| architecture.md | How should the system work? |
+| implementation.md | What order should you build it in? |
+| verification.md | How do you know it works? |
+| failure-lab.md | What breaks, and how do you debug it? |
+| extensions.md | How can you take it further? |
+| ship-checklist.md | What must be checked before shipping? |
 
 ## Build your own blueprint
 
-Use the template in `templates/blueprint-template/` and follow the [Blueprint Standard](docs/BLUEPRINT_STANDARD.md).
+Use the template in templates/blueprint-template/ and follow the [Blueprint Standard](docs/BLUEPRINT_STANDARD.md).
 
-```bash
-python -m atlas.cli init my-project
-```
+    python -m atlas.cli init my-project
 
 ## Learning tracks
 
 Choose a direction in [TRACKS.md](TRACKS.md):
-
 - Product and full-stack engineering
 - Backend and distributed systems
 - Applied AI and retrieval systems
@@ -132,7 +120,7 @@ A documented blueprint is not automatically a verified implementation. Build Atl
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for planned work. The direction is a larger catalogue of executable, continuously verified engineering projects.
+See [ROADMAP.md](ROADMAP.md) for planned work.
 
 ## Licence
 
