@@ -14,6 +14,10 @@ class WebhookTests(unittest.TestCase):
         secret=b"s"; ts=10; body=b"event"
         self.assertFalse(verify(secret, ts, body, sign(secret, ts, body), now=999, tolerance=30))
 
+    def test_invalid_timestamp_is_rejected(self):
+        self.assertFalse(verify(b"s", "not-a-timestamp", b"event", "bad", now=10))
+        self.assertFalse(verify(b"s", True, b"event", "bad", now=10))
+
     def test_prefixed_signature_supported(self):
         secret=b"s"; ts=10; body=b"event"
         self.assertTrue(verify(secret, ts, body, "sha256="+sign(secret, ts, body), now=10))
