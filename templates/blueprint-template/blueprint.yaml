@@ -1,0 +1,15 @@
+id: replace-with-project-slug
+title: Replace with project title
+summary: Describe the user problem and learning outcome in at least one sentence.
+difficulty: beginner
+topics:
+  - topic-one
+estimated_hours: 8
+prerequisites:
+  - Basic programming knowledge
+deliverables:
+  - A working local implementation
+verification:
+  - Automated tests pass
+reference_implementation: false
+status: specification
