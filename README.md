@@ -36,21 +36,16 @@ Most project lists stop at an idea. Tutorials often hide the engineering decisio
 | [Sliding-Window Rate Limiter](blueprints/rate-limiter/) | Algorithms, atomic writes, HTTP 429, concurrency | Intermediate | Runnable reference |
 | [Background Job Queue](blueprints/job-queue/) | Workers, retries, idempotency, delivery semantics | Intermediate | Runnable reference |
 | [Document Q&A](blueprints/document-qa/) | Ingestion, chunking, lexical retrieval, citations, abstention, evaluation | Intermediate | Runnable reference |
+| [TTL + LRU Cache](blueprints/ttl-cache/) | Expiration, eviction and thread safety | Beginner | Runnable reference |
+| [Circuit Breaker](blueprints/circuit-breaker/) | Resilience state machine and recovery probe | Intermediate | Runnable reference |
+| [Webhook Verifier](blueprints/webhook-verifier/) | HMAC, constant-time comparison and timestamp checks | Intermediate | Runnable reference |
+| [JSONL Log Analyzer](blueprints/log-analyzer/) | Structured logs and latency summaries | Beginner | Runnable reference |
+| [Retry Policy](blueprints/retry-policy/) | Bounded exponential backoff and retry predicates | Beginner | Runnable reference |
+| [Configuration Loader](blueprints/config-loader/) | Defaults, environment precedence and validation | Beginner | Runnable reference |
 
-Build Atlas now contains **10 runnable Python reference projects**. Four have full nine-part blueprints; six focused engineering labs add smaller, testable patterns. The Document Q&A implementation is deliberately dependency-free and extractive: it demonstrates retrieval and grounding without claiming to be a generative LLM product.
+Build Atlas now contains **10 runnable Python reference projects**, each with a full nine-part blueprint. The Document Q&A implementation is deliberately dependency-free and extractive: it demonstrates retrieval and grounding without claiming to be a generative LLM product.
 
-## Focused engineering labs
-
-| Lab | Engineering concept |
-|---|---|
-| [TTL + LRU Cache](examples/ttl-cache/) | Expiration, eviction and thread safety |
-| [Circuit Breaker](examples/circuit-breaker/) | Closed/open/half-open resilience state machine |
-| [Webhook Verifier](examples/webhook-verifier/) | HMAC signatures, constant-time comparison and timestamp checks |
-| [JSONL Log Analyzer](examples/log-analyzer/) | Structured log parsing and latency summaries |
-| [Retry Policy](examples/retry-policy/) | Bounded exponential backoff and retry predicates |
-| [Configuration Loader](examples/config-loader/) | Defaults, file/environment precedence and validation |
-
-Every lab includes tests and a threat-model note. Browse the [generated catalogue](catalogue/README.md) for the four full blueprints.
+Every project includes a runnable example, automated tests, a threat-model note and a full blueprint. Browse the [generated catalogue](catalogue/README.md) for difficulty, estimated effort and topics.
 
 ## Try it in 60 seconds
 
