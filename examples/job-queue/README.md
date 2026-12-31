@@ -8,7 +8,7 @@ A local learning implementation of a persistent job queue using Python 3.10+ and
 
 ## Use it from Python
 
-    from queue import JobQueue
+    from job_queue import JobQueue
 
     jobs = JobQueue("jobs.sqlite3", max_attempts=3, lease_seconds=30)
     job_id = jobs.enqueue({"kind": "send-email"}, idempotency_key="signup-42")
