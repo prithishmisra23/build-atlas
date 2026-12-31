@@ -1,0 +1,13 @@
+services:
+  url-shortener:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - url-data:/data
+    restart: unless-stopped
+    # Educational demo only: add authentication, rate limits, abuse controls,
+    # TLS termination, and monitoring before any public deployment.
+
+volumes:
+  url-data:
