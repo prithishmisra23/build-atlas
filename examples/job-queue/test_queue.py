@@ -1,6 +1,6 @@
 import tempfile, unittest
 from pathlib import Path
-from queue import JobQueue
+from job_queue import JobQueue
 
 class JobQueueTests(unittest.TestCase):
     def setUp(self):
@@ -42,6 +42,18 @@ class JobQueueTests(unittest.TestCase):
         self.queue.claim("worker-a", now=100)
         self.assertFalse(self.queue.ack(job_id, "worker-b", now=101))
         self.assertTrue(self.queue.ack(job_id, "worker-a", now=101))
+
+    def test_expired_final_lease_moves_to_dead(self):
+        queue = JobQueue(str(Path(self.temp.name) / "final.db"), max_attempts=1, lease_seconds=2)
+        job_id = queue.enqueue({"task":"crash"}, now=10)
+        queue.claim("worker-a", now=10)
+        self.assertIsNone(queue.claim("worker-b", now=13))
+        self.assertEqual(queue.get(job_id)["status"], "dead")
+
+    def test_stale_worker_cannot_ack_after_lease_expiry(self):
+        job_id = self.queue.enqueue({"task":"expired"}, now=100)
+        self.queue.claim("worker-a", now=100)
+        self.assertFalse(self.queue.ack(job_id, "worker-a", now=106))
 
     def test_invalid_payload_rejected(self):
         with self.assertRaises(ValueError): self.queue.enqueue(["not-object"], now=100)
