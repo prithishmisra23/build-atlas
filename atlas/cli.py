@@ -1,10 +1,12 @@
-"""Build Atlas CLI: initialise, inspect, and validate project blueprints."""
+"""Build Atlas CLI: initialise, inspect, validate, and catalogue blueprints."""
 from __future__ import annotations
 import argparse
 import re
 import shutil
 import sys
 from pathlib import Path
+
+from atlas.catalogue import write_catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "templates" / "blueprint-template"
@@ -46,8 +48,7 @@ def command_init(args: argparse.Namespace) -> int:
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(TEMPLATE, destination)
     meta = destination / "blueprint.yaml"
-    text = meta.read_text(encoding="utf-8").replace("replace-with-project-slug", args.slug)
-    meta.write_text(text, encoding="utf-8")
+    meta.write_text(meta.read_text(encoding="utf-8").replace("replace-with-project-slug", args.slug), encoding="utf-8")
     print(f"Created blueprint scaffold: {destination}")
     print("Next: edit blueprint.yaml and complete each required Markdown file.")
     return 0
@@ -83,6 +84,15 @@ def command_list(args: argparse.Namespace) -> int:
         print(f"{folder.name:24} [{level}] {title}")
     return 0
 
+def command_catalogue(args: argparse.Namespace) -> int:
+    try:
+        write_catalogue(Path(args.path).resolve(), Path(args.output).resolve(), args.format)
+    except (OSError, ValueError) as exc:
+        print(f"Catalogue generation failed: {exc}", file=sys.stderr)
+        return 1
+    print(f"Wrote {args.format} catalogue to {Path(args.output).resolve()}")
+    return 0
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="atlas", description="Build Atlas blueprint toolkit")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -96,6 +106,11 @@ def main(argv: list[str] | None = None) -> int:
     listing = sub.add_parser("list", help="list available blueprints")
     listing.add_argument("path", nargs="?", default="blueprints")
     listing.set_defaults(func=command_list)
+    catalogue = sub.add_parser("catalogue", help="generate a JSON or Markdown catalogue from metadata")
+    catalogue.add_argument("--path", default="blueprints")
+    catalogue.add_argument("--format", choices=("json", "markdown"), default="markdown")
+    catalogue.add_argument("--output", default="catalogue/README.md")
+    catalogue.set_defaults(func=command_catalogue)
     args = parser.parse_args(argv)
     return args.func(args)
 
