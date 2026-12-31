@@ -25,6 +25,9 @@ jobs:
         run: |
           python -m atlas.cli list blueprints
           python -m atlas.cli validate blueprints
+          python -m atlas.cli catalogue --format json --output /tmp/build-atlas-catalogue.json
+          python -m atlas.cli catalogue --format markdown --output /tmp/build-atlas-catalogue.md
+          python -c "import json; data=json.load(open('/tmp/build-atlas-catalogue.json')); assert len(data) == 4; print(f'Generated catalogue: {len(data)} projects')"
 
   url-shortener-reference:
     runs-on: ubuntu-latest
