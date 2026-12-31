@@ -34,10 +34,10 @@ Most project lists stop at an idea. Tutorials often hide the engineering decisio
 |---|---|---:|---|
 | [URL Shortener](blueprints/url-shortener/) | HTTP, SQL, redirects, input validation | Beginner | Runnable reference |
 | [Sliding-Window Rate Limiter](blueprints/rate-limiter/) | Algorithms, atomic writes, HTTP 429, concurrency | Intermediate | Runnable reference |
-| [Background Job Queue](blueprints/job-queue/) | Workers, retries, idempotency, delivery semantics | Intermediate | Blueprint |
+| [Background Job Queue](blueprints/job-queue/) | Workers, retries, idempotency, delivery semantics | Intermediate | Runnable reference |
 | [Document Q&A / RAG](blueprints/document-qa/) | Ingestion, chunking, retrieval, evaluation | Intermediate | Blueprint |
 
-The URL shortener and rate limiter include runnable Python + SQLite implementations and tests. The job queue and document Q&A currently provide structured build specifications; they are not represented as completed implementations.
+The URL shortener, rate limiter and background job queue include runnable Python + SQLite implementations and tests. Document Q&A currently provides a structured build specification; it is not represented as a completed implementation.
 
 ## Try it in 60 seconds
 
@@ -57,6 +57,11 @@ Run the rate limiter:
 
     cd examples/rate-limiter
     python app.py --limit 5 --window 60
+
+Run the durable job queue tests:
+
+    cd examples/job-queue
+    python -m unittest -v
 
 Test the examples from their respective directories:
 
