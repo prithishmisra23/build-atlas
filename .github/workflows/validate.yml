@@ -39,6 +39,19 @@ jobs:
       - name: Run URL shortener tests
         run: python -m unittest -v
 
+  job-queue-reference:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/job-queue
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run job queue tests
+        run: python -m unittest -v
+
   rate-limiter-reference:
     runs-on: ubuntu-latest
     defaults:
