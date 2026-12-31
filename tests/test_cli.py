@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from atlas.cli import SLUG, validate
+from atlas.catalogue import build_catalogue, render_markdown
 
 class AtlasCliTests(unittest.TestCase):
     def test_slug_policy(self):
@@ -22,6 +23,12 @@ class AtlasCliTests(unittest.TestCase):
                 (folder / name).write_text("", encoding="utf-8")
             errors = validate(folder)
             self.assertTrue(any("empty required file" in item for item in errors))
+
+    def test_real_catalogue_contains_four_projects(self):
+        root = Path(__file__).resolve().parents[1] / "blueprints"
+        entries = build_catalogue(root)
+        self.assertEqual(len(entries), 4)
+        self.assertIn("Document Q&A", render_markdown(entries))
 
 if __name__ == "__main__":
     unittest.main()
