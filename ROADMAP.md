@@ -10,7 +10,7 @@
 ## Runnable engineering projects
 - [x] URL shortener reference implementation.
 - [x] Sliding-window rate limiter reference implementation.
-- [ ] Background job queue with retries, leases and dead-letter handling.
+- [x] Background job queue with retries, leases and dead-letter handling.
 - [ ] Document Q&A / RAG with a measurable evaluation set.
 - [ ] Add a reproducible architecture diagram to each project.
 
