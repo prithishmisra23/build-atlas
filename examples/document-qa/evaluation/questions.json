@@ -1,0 +1,27 @@
+[
+  {
+    "id": "retrieval-001",
+    "question": "Why does chunking use overlap?",
+    "expected_source": "retrieval.md"
+  },
+  {
+    "id": "retrieval-002",
+    "question": "What does a retrieval score represent?",
+    "expected_source": "retrieval.md"
+  },
+  {
+    "id": "grounding-001",
+    "question": "What should a system do when evidence is missing?",
+    "expected_source": "grounded-answers.md"
+  },
+  {
+    "id": "grounding-002",
+    "question": "What information should a citation identify?",
+    "expected_source": "grounded-answers.md"
+  },
+  {
+    "id": "abstention-001",
+    "question": "What is the capital of Jupiter?",
+    "expected_source": null
+  }
+]
