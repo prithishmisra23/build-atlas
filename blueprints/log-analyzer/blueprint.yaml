@@ -1,0 +1,21 @@
+id: log-analyzer
+title: Build a structured log analyzer
+summary: Engineers need repeatable summaries from structured logs without manually scanning large streams.
+difficulty: beginner
+topics:
+  - observability
+  - JSON
+  - data analysis
+estimated_hours: 3
+prerequisites:
+  - Python fundamentals
+deliverables:
+  - A working local implementation
+  - Deterministic automated tests
+  - Documented limitations and threat model
+verification:
+  - Automated tests pass
+  - Invalid and boundary inputs are handled
+  - Limitations are documented
+reference_implementation: true
+status: reference-implementation
