@@ -35,9 +35,9 @@ Most project lists stop at an idea. Tutorials often hide the engineering decisio
 | [URL Shortener](blueprints/url-shortener/) | HTTP, SQL, redirects, input validation | Beginner | Runnable reference |
 | [Sliding-Window Rate Limiter](blueprints/rate-limiter/) | Algorithms, atomic writes, HTTP 429, concurrency | Intermediate | Runnable reference |
 | [Background Job Queue](blueprints/job-queue/) | Workers, retries, idempotency, delivery semantics | Intermediate | Runnable reference |
-| [Document Q&A / RAG](blueprints/document-qa/) | Ingestion, chunking, retrieval, evaluation | Intermediate | Blueprint |
+| [Document Q&A](blueprints/document-qa/) | Ingestion, chunking, lexical retrieval, citations, abstention, evaluation | Intermediate | Runnable reference |
 
-The URL shortener, rate limiter and background job queue include runnable Python + SQLite implementations and tests. Document Q&A currently provides a structured build specification; it is not represented as a completed implementation.
+Four runnable references now exist. The Document Q&A implementation is deliberately dependency-free and extractive: it demonstrates the retrieval and grounding pipeline without claiming to be a generative LLM product.
 
 ## Try it in 60 seconds
 
@@ -63,11 +63,14 @@ Run the durable job queue tests:
     cd examples/job-queue
     python -m unittest -v
 
-Test the examples from their respective directories:
+Run Document Q&A:
 
+    cd examples/document-qa
+    python app.py ask "What should a system do when evidence is missing?"
+    python app.py evaluate
     python -m unittest -v
 
-The examples are for local learning. Do not expose them publicly without adding appropriate authentication, rate limiting, abuse controls, TLS, monitoring and operational safeguards. Read each example's security notes and threat model.
+Each example has its own README and threat model. The examples are for local learning. Do not expose them publicly without adding appropriate authentication, abuse controls, TLS, monitoring and operational safeguards.
 
 ## How a Build Atlas project works
 
