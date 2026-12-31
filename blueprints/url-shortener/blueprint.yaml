@@ -20,5 +20,5 @@ verification:
   - Invalid schemes are rejected
   - Redirect resolves to original URL
   - Unknown and expired links return documented responses
-reference_implementation: false
-status: specification
+reference_implementation: true
+status: reference-implementation
