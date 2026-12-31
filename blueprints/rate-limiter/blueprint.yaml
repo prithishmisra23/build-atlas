@@ -1,0 +1,27 @@
+id: rate-limiter
+title: Build a sliding-window rate limiter
+summary: Implement a per-client request limiter with atomic decisions, retry hints, and an HTTP interface.
+difficulty: intermediate
+topics:
+  - algorithms
+  - HTTP
+  - SQLite
+  - concurrency
+  - reliability
+estimated_hours: 10
+prerequisites:
+  - Python fundamentals
+  - HTTP status codes
+  - Basic SQL
+deliverables:
+  - Sliding-window limiter library
+  - HTTP check endpoint
+  - Deterministic tests
+  - Threat model and documented limitations
+verification:
+  - Requests within the configured window are counted correctly
+  - Requests over the limit return HTTP 429
+  - Concurrent checks cannot all pass on a stale count
+  - Different client keys have independent limits
+reference_implementation: true
+status: reference-implementation
