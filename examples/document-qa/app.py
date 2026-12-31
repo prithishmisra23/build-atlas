@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Iterable
 
 TOKEN_RE = re.compile(r"[a-z0-9]+", re.I)
+STOPWORDS = {"a", "an", "and", "are", "as", "at", "be", "by", "does", "for", "from", "how", "in", "is", "it", "of", "on", "or", "that", "the", "this", "to", "was", "what", "when", "where", "which", "who", "why", "with"}
 SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -35,7 +36,7 @@ class SearchResult:
 
 
 def tokenize(text: str) -> list[str]:
-    return [token.lower() for token in TOKEN_RE.findall(text)]
+    return [token.lower() for token in TOKEN_RE.findall(text) if token.lower() not in STOPWORDS]
 
 
 def chunk_text(source: str, text: str, max_words: int = 100, overlap: int = 20) -> list[Chunk]:
