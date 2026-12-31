@@ -1,0 +1,21 @@
+id: config-loader
+title: Build a validated configuration loader
+summary: Applications need a predictable configuration precedence model and early validation of invalid settings.
+difficulty: beginner
+topics:
+  - configuration
+  - validation
+  - platform engineering
+estimated_hours: 3
+prerequisites:
+  - Python fundamentals
+deliverables:
+  - A working local implementation
+  - Deterministic automated tests
+  - Documented limitations and threat model
+verification:
+  - Automated tests pass
+  - Invalid and boundary inputs are handled
+  - Limitations are documented
+reference_implementation: true
+status: reference-implementation
