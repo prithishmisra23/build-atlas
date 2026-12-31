@@ -82,3 +82,81 @@ jobs:
         run: python -m unittest -v
       - name: Evaluate retrieval and abstention
         run: python app.py evaluate
+
+  ttl-cache-reference:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/ttl-cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run ttl-cache tests
+        run: python -m unittest -v
+
+  circuit-breaker-reference:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/circuit-breaker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run circuit-breaker tests
+        run: python -m unittest -v
+
+  webhook-verifier-reference:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/webhook-verifier
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run webhook-verifier tests
+        run: python -m unittest -v
+
+  log-analyzer-reference:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/log-analyzer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run log-analyzer tests
+        run: python -m unittest -v
+
+  retry-policy-reference:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/retry-policy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run retry-policy tests
+        run: python -m unittest -v
+
+  config-loader-reference:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/config-loader
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run config-loader tests
+        run: python -m unittest -v
