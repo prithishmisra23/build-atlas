@@ -8,29 +8,29 @@
 - [x] Add automated secret scanning workflow.
 
 ## Runnable engineering projects
-- [x] URL shortener reference implementation.
-- [x] Sliding-window rate limiter reference implementation.
-- [x] Background job queue with retries, leases and dead-letter handling.
-- [x] Document Q&A reference with chunking, lexical retrieval, citations, abstention and evaluation.
-- [x] Add architecture diagrams to the runnable references.
+- [x] Publish four full blueprints with runnable references: URL shortener, rate limiter, job queue and Document Q&A.
+- [x] Add six focused engineering labs: TTL cache, circuit breaker, webhook verifier, log analyzer, retry policy and configuration loader.
+- [x] Add architecture diagrams to the four full blueprints.
+- [x] Add tests and threat-model notes for all ten runnable references.
 - [ ] Add a semantic/hybrid retrieval variant with a separately measured evaluation baseline.
 
 ## Learning workflow
 - [x] Publish product engineering, backend, AI and systems tracks.
-- [ ] Add prerequisite graph and estimated effort.
-- [ ] Add checkpoints and self-assessment rubrics.
+- [x] Add prerequisite graph and indicative effort estimates.
+- [x] Add self-assessment rubric.
 - [ ] Add architecture decision record examples.
-- [ ] Add safe debugging and failure labs to every implementation.
+- [ ] Add safe, reproducible failure labs to every full blueprint.
 
 ## Community quality
 - [x] Add blueprint proposal and pull request templates.
-- [ ] Add a review rubric and maintainer checklist.
+- [x] Add a review rubric and contributor checklist.
 - [ ] Add translations with review ownership.
 - [ ] Publish contribution analytics transparently.
 
 ## Tooling
 - [x] Add CLI to initialise and validate blueprints.
 - [x] Generate JSON and Markdown catalogues from metadata.
+- [x] Add CI coverage for all ten runnable references.
 - [ ] Publish verification reports from CI.
 - [ ] Explore sandboxed, opt-in execution of contributed examples.
 
