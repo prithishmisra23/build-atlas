@@ -9,6 +9,12 @@ class BreakerTests(unittest.TestCase):
         self.assertEqual(breaker.state, "open")
         with self.assertRaises(CircuitOpenError): breaker.call(lambda: "ok")
 
+    def test_first_failure_below_threshold_keeps_closed(self):
+        breaker=CircuitBreaker(2, 5, lambda: 0.0)
+        with self.assertRaises(RuntimeError): breaker.call(lambda: (_ for _ in ()).throw(RuntimeError("down")))
+        self.assertEqual(breaker.state, "closed")
+        self.assertEqual(breaker.failures, 1)
+
     def test_half_open_success_closes(self):
         now=[0.0]; breaker=CircuitBreaker(1, 3, lambda: now[0])
         with self.assertRaises(ZeroDivisionError): breaker.call(lambda: 1/0)
