@@ -1,0 +1,21 @@
+id: circuit-breaker
+title: Build a circuit breaker
+summary: A failing dependency can consume threads and amplify an outage when callers keep retrying it.
+difficulty: intermediate
+topics:
+  - resilience
+  - state machines
+  - concurrency
+estimated_hours: 5
+prerequisites:
+  - Python fundamentals
+deliverables:
+  - A working local implementation
+  - Deterministic automated tests
+  - Documented limitations and threat model
+verification:
+  - Automated tests pass
+  - Invalid and boundary inputs are handled
+  - Limitations are documented
+reference_implementation: true
+status: reference-implementation
