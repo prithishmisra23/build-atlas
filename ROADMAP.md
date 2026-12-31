@@ -8,9 +8,8 @@
 - [x] Add automated secret scanning workflow.
 
 ## Runnable engineering projects
-- [x] Publish four full blueprints with runnable references: URL shortener, rate limiter, job queue and Document Q&A.
-- [x] Add six focused engineering labs: TTL cache, circuit breaker, webhook verifier, log analyzer, retry policy and configuration loader.
-- [x] Add architecture diagrams to the four full blueprints.
+- [x] Publish ten full blueprints with runnable references: URL shortener, rate limiter, job queue, Document Q&A, TTL/LRU cache, circuit breaker, webhook verifier, log analyzer, retry policy and configuration loader.
+- [x] Add architecture diagrams to all ten blueprints.
 - [x] Add tests and threat-model notes for all ten runnable references.
 - [ ] Add a semantic/hybrid retrieval variant with a separately measured evaluation baseline.
 
@@ -19,7 +18,7 @@
 - [x] Add prerequisite graph and indicative effort estimates.
 - [x] Add self-assessment rubric.
 - [ ] Add architecture decision record examples.
-- [ ] Add safe, reproducible failure labs to every full blueprint.
+- [x] Add reproducible failure labs to all ten blueprints.
 
 ## Community quality
 - [x] Add blueprint proposal and pull request templates.
