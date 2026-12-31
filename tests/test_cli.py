@@ -28,7 +28,7 @@ class AtlasCliTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1] / "blueprints"
         entries = build_catalogue(root)
         self.assertEqual(len(entries), 4)
-        self.assertIn("Document Q&A", render_markdown(entries))
+        self.assertIn("document question-answering", render_markdown(entries))
 
 if __name__ == "__main__":
     unittest.main()
