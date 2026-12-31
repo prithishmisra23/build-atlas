@@ -80,7 +80,7 @@ Run Document Q&A:
 
 Each example has its own README and threat model. The examples are for local learning. Do not expose them publicly without adding appropriate authentication, abuse controls, TLS, monitoring and operational safeguards.
 
-## How a Build Atlas project works
+See the [runnable examples index](examples/README.md) for each implementation's test command.\n\n## How a Build Atlas project works
 
 Every blueprint follows the same structure:
 
