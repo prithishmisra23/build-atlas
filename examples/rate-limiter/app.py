@@ -56,6 +56,8 @@ def make_handler(limiter: SlidingWindowLimiter):
                 if length < 1 or length > 2048:
                     self._send(413, {"error": "invalid_body_size"}); return
                 payload = json.loads(self.rfile.read(length))
+                if not isinstance(payload, dict):
+                    raise ValueError("JSON body must be an object")
                 result = limiter.check(payload.get("key"))
             except (ValueError, TypeError, json.JSONDecodeError) as exc:
                 self._send(400, {"error": "invalid_request", "message": str(exc)}); return
