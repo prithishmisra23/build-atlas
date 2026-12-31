@@ -1,11 +1,10 @@
-# Generated catalogue
+# Build Atlas Catalogue
 
-Run `python -m atlas.cli catalogue --format markdown --output catalogue/README.md` to regenerate this index from the metadata in `blueprints/*/blueprint.yaml`.
+Generated from `blueprints/*/blueprint.yaml`. Regenerate with `python -m atlas.cli catalogue --format markdown --output catalogue/README.md`.
 
-The generated JSON form is useful for static-site search, filters and downstream tooling:
-
-```bash
-python -m atlas.cli catalogue --format json --output catalogue/catalogue.json
-```
-
-The metadata parser supports the deliberately small YAML subset used in this repository and fails on unknown fields or unsupported structures. The full schema contract is in `schema/blueprint.schema.json`.
+| Project | Level | Hours | Status | Topics |
+|---|---:|---:|---|---|
+| [Build a document question-answering system](../blueprints/document-qa/) | intermediate | 12 | reference-implementation | document ingestion, text chunking, lexical retrieval, source attribution, retrieval evaluation |
+| [Build a durable background job queue](../blueprints/job-queue/) | intermediate | 16 | reference-implementation | queues, workers, retries, idempotency, leases |
+| [Build a sliding-window rate limiter](../blueprints/rate-limiter/) | intermediate | 10 | reference-implementation | algorithms, concurrency, SQLite, HTTP |
+| [Build a URL shortener](../blueprints/url-shortener/) | beginner | 8 | reference-implementation | HTTP, SQL, validation, redirects |
