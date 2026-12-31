@@ -78,7 +78,7 @@ def render_markdown(entries: list[dict[str, Any]]) -> str:
     ]
     for item in entries:
         topics = ", ".join(item["topics"]).replace("|", "\\|")
-        lines.append(f"| [{item['title']}]({item['id']}/) | {item['difficulty']} | {item['estimated_hours']} | {item['status']} | {topics} |")
+        lines.append(f"| [{item['title']}](../blueprints/{item['id']}/) | {item['difficulty']} | {item['estimated_hours']} | {item['status']} | {topics} |")
     return "\n".join(lines) + "\n"
 
 
