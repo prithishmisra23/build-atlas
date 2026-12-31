@@ -101,3 +101,12 @@ This example is educational and explicitly not production-ready. Read its securi
 - [Quality Bar](docs/QUALITY_BAR.md)
 - [Security Policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
+
+
+## Learning tracks
+
+Use [TRACKS.md](TRACKS.md) to follow product engineering, backend/distributed systems, applied AI, or systems foundations. Start with [FIRST_ISSUES.md](FIRST_ISSUES.md) if you want to contribute.
+
+## Verification levels
+
+Read [docs/VERIFICATION_LEVELS.md](docs/VERIFICATION_LEVELS.md) before interpreting a badge or status. Structural checks, passing tests, reproducible setup, and maintainer review are different levels of evidence.
