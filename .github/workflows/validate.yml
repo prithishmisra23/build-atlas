@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  structural-validation:
+  catalogue-and-cli:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,4 +24,17 @@ jobs:
       - name: Smoke-test CLI
         run: |
           python -m atlas.cli list blueprints
-          python -m atlas.cli validate blueprints/url-shortener
+          python -m atlas.cli validate blueprints
+
+  url-shortener-reference:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/url-shortener
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run URL shortener tests
+        run: python -m unittest -v
