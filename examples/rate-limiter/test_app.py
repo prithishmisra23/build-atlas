@@ -25,5 +25,11 @@ class SlidingWindowTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError): self.limiter.check(key, now=100)
     def test_bad_configuration_rejected(self):
         with self.assertRaises(ValueError): SlidingWindowLimiter(":memory:", limit=0)
+    def test_concurrent_requests_never_exceed_limit(self):
+        limiter = SlidingWindowLimiter(str(Path(self.temp.name) / "concurrent.db"), limit=3, window_seconds=60)
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            results = list(pool.map(lambda _: limiter.check("shared", now=100), range(12)))
+        self.assertEqual(sum(result["allowed"] for result in results), 3)
 
 if __name__ == "__main__": unittest.main()
