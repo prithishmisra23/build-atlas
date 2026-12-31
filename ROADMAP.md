@@ -30,7 +30,7 @@
 
 ## Tooling
 - [x] Add CLI to initialise and validate blueprints.
-- [ ] Generate a searchable catalogue from metadata.
+- [x] Generate JSON and Markdown catalogues from metadata.
 - [ ] Publish verification reports from CI.
 - [ ] Explore sandboxed, opt-in execution of contributed examples.
 
