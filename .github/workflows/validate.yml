@@ -1,4 +1,4 @@
-name: Validate blueprints
+name: Validate Build Atlas
 
 on:
   push:
@@ -10,12 +10,18 @@ permissions:
   contents: read
 
 jobs:
-  structure:
+  structural-validation:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate blueprint structure
+      - name: Validate blueprint catalogue
         run: python scripts/validate_blueprints.py
+      - name: Run CLI unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke-test CLI
+        run: |
+          python -m atlas.cli list blueprints
+          python -m atlas.cli validate blueprints/url-shortener
