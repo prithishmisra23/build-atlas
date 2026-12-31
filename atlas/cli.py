@@ -28,7 +28,7 @@ def validate(folder: Path) -> list[str]:
         for key in REQUIRED_KEYS:
             if not any(line.lstrip().startswith(key) for line in content.splitlines()):
                 errors.append(f"blueprint.yaml missing field: {key[:-1]}")
-        match = re.search(r"^id:\\s*([a-z0-9-]+)\\s*$", content, re.M)
+        match = re.search(r"^id:\s*([a-z0-9-]+)\s*$", content, re.M)
         if match and not SLUG.fullmatch(match.group(1)):
             errors.append("id must be lowercase kebab-case")
         if match and match.group(1) != folder.name:
