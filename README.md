@@ -66,3 +66,38 @@ See CONTRIBUTING.md. Good first contributions include fixing an unclear step, ad
 ## Licence
 
 MIT for original repository content. Third-party code, assets, datasets, and trademarks remain under their respective licences. See LICENSE.
+
+
+## Atlas CLI
+
+The repository includes a small Python CLI for creating and inspecting blueprint scaffolds. It requires Python 3.10+ and has no runtime dependencies.
+
+Run from the repository root:
+
+```bash
+python -m atlas.cli list blueprints
+python -m atlas.cli validate blueprints
+python -m atlas.cli init my-new-project
+python -m unittest discover -s tests -v
+```
+
+The validator checks required files and basic metadata shape. It is a structural check, not proof that an implementation works.
+
+## Runnable reference implementation
+
+The first executable example is [examples/url-shortener](examples/url-shortener/). It uses Python's standard library and SQLite.
+
+```bash
+cd examples/url-shortener
+python app.py
+python -m unittest -v
+```
+
+This example is educational and explicitly not production-ready. Read its security notes before exposing it to a network.
+
+## Standards and quality
+
+- [Build Blueprint Standard](docs/BLUEPRINT_STANDARD.md)
+- [Quality Bar](docs/QUALITY_BAR.md)
+- [Security Policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
