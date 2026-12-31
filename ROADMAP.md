@@ -11,8 +11,9 @@
 - [x] URL shortener reference implementation.
 - [x] Sliding-window rate limiter reference implementation.
 - [x] Background job queue with retries, leases and dead-letter handling.
-- [ ] Document Q&A / RAG with a measurable evaluation set.
-- [ ] Add a reproducible architecture diagram to each project.
+- [x] Document Q&A reference with chunking, lexical retrieval, citations, abstention and evaluation.
+- [x] Add architecture diagrams to the runnable references.
+- [ ] Add a semantic/hybrid retrieval variant with a separately measured evaluation baseline.
 
 ## Learning workflow
 - [x] Publish product engineering, backend, AI and systems tracks.
