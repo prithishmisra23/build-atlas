@@ -11,16 +11,16 @@ class BreakerTests(unittest.TestCase):
 
     def test_half_open_success_closes(self):
         now=[0.0]; breaker=CircuitBreaker(1, 3, lambda: now[0])
-        with self.assertRaises(RuntimeError): breaker.call(lambda: 1/0)
+        with self.assertRaises(ZeroDivisionError): breaker.call(lambda: 1/0)
         now[0]=3.0
         self.assertEqual(breaker.call(lambda: "healthy"), "healthy")
         self.assertEqual(breaker.state, "closed")
 
     def test_half_open_failure_reopens(self):
         now=[0.0]; breaker=CircuitBreaker(1, 2, lambda: now[0])
-        with self.assertRaises(RuntimeError): breaker.call(lambda: 1/0)
+        with self.assertRaises(ZeroDivisionError): breaker.call(lambda: 1/0)
         now[0]=2.0
-        with self.assertRaises(RuntimeError): breaker.call(lambda: 1/0)
+        with self.assertRaises(ZeroDivisionError): breaker.call(lambda: 1/0)
         self.assertEqual(breaker.state, "open")
 
     def test_invalid_configuration(self):
