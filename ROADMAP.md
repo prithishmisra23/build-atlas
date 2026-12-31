@@ -1,37 +1,37 @@
 # Roadmap
 
-## Phase 0 — Trustworthy foundation
-- [x] Define the Build Blueprint format
-- [x] Add starter blueprint specifications
-- [x] Add catalogue validator
-- [ ] Add CI for schema and link checks
-- [ ] Add issue and pull request templates
+## Foundation
+- [x] Define the Build Blueprint format and templates.
+- [x] Add structural catalogue validation and a CLI.
+- [x] Add contribution, governance and security guidance.
+- [x] Add CI for catalogue, CLI and reference-example tests.
+- [x] Add automated secret scanning workflow.
 
-## Phase 1 — Reproducible builds
-- [ ] Add a complete runnable reference implementation
-- [ ] Pin toolchain and dependency versions
-- [ ] Add container-based setup
-- [ ] Run project tests in CI
-- [ ] Publish verification reports
+## Runnable engineering projects
+- [x] URL shortener reference implementation.
+- [x] Sliding-window rate limiter reference implementation.
+- [ ] Background job queue with retries, leases and dead-letter handling.
+- [ ] Document Q&A / RAG with a measurable evaluation set.
+- [ ] Add a reproducible architecture diagram to each project.
 
-## Phase 2 — Learning workflow
-- [ ] Add beginner / intermediate / advanced tracks
-- [ ] Add prerequisite graph and estimated effort
-- [ ] Add checkpoints and self-assessment rubrics
-- [ ] Add architecture decision record examples
-- [ ] Add safe debugging and failure labs
+## Learning workflow
+- [x] Publish product engineering, backend, AI and systems tracks.
+- [ ] Add prerequisite graph and estimated effort.
+- [ ] Add checkpoints and self-assessment rubrics.
+- [ ] Add architecture decision record examples.
+- [ ] Add safe debugging and failure labs to every implementation.
 
-## Phase 3 — Community quality
-- [ ] Add blueprint review rubric
-- [ ] Add translations with review ownership
-- [ ] Add stale-content policy
-- [ ] Publish contribution analytics transparently
+## Community quality
+- [x] Add blueprint proposal and pull request templates.
+- [ ] Add a review rubric and maintainer checklist.
+- [ ] Add translations with review ownership.
+- [ ] Publish contribution analytics transparently.
 
-## Phase 4 — Tooling
-- [ ] Build a CLI to initialise and validate blueprints
-- [ ] Generate a searchable catalogue from metadata
-- [ ] Add reproducibility badges backed by CI
-- [ ] Explore sandboxed, opt-in execution of examples
+## Tooling
+- [x] Add CLI to initialise and validate blueprints.
+- [ ] Generate a searchable catalogue from metadata.
+- [ ] Publish verification reports from CI.
+- [ ] Explore sandboxed, opt-in execution of contributed examples.
 
 ## Non-goals
 - Becoming another generic list of project ideas.
