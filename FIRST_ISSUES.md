@@ -1,23 +1,27 @@
 # Good First Contributions
 
-Start with small changes that improve learning quality.
+Build Atlas values useful engineering work over raw commit counts. Pick a small task, verify it, and explain the result.
 
-## Documentation
-- Clarify a setup instruction and verify it on a clean machine.
-- Add a missing trade-off to an architecture document.
-- Improve an acceptance criterion so it can be tested.
-- Add a glossary for a blueprint's unfamiliar terms.
+## Beginner
+- [ ] Add a glossary to one blueprint and link each term to a reliable reference.
+- [ ] Improve a setup guide and verify it on a clean Python 3.10+ environment.
+- [ ] Add one deterministic edge-case test to an existing example.
+- [ ] Draw a simple architecture diagram for a reference project.
 
-## Verification
-- Add a test for a documented edge case.
-- Add a reproducible failure exercise.
-- Document exact runtime and dependency versions.
-- Add a smoke test to an example.
+## Intermediate
+- [ ] Add HTTP integration tests to the rate limiter.
+- [ ] Add a token-bucket implementation and compare it with the sliding-window log.
+- [ ] Add structured metrics to the URL shortener without logging secrets.
+- [ ] Improve the blueprint validator to validate metadata against the JSON Schema.
 
-## New blueprints
-- Propose a narrowly scoped project with a distinct learning outcome.
-- Include a problem statement, architecture sketch, and verification plan.
-- Check existing projects before opening the proposal.
+## Advanced
+- [ ] Implement a durable background job queue with lease expiry and retry policy.
+- [ ] Add a reproducible RAG evaluation dataset and retrieval metrics.
+- [ ] Design a distributed rate limiter and document consistency guarantees.
 
-## Rules
-Do not claim an implementation is verified unless the documented checks actually run. See CONTRIBUTING.md for the full review criteria.
+## Contribution rules
+- Keep scope small enough to review.
+- Include tests or observable verification steps.
+- Document limitations and security implications.
+- Never claim a project is production-ready without evidence.
+- Read CONTRIBUTING.md before opening a pull request.
