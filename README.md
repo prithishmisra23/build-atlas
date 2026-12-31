@@ -1,112 +1,139 @@
 # Build Atlas
 
-**A verified, open-source library of things worth building.**
+<p align="center">
+  <strong>Don't just follow tutorials. Rebuild the systems behind real software.</strong>
+</p>
 
-Build Atlas turns software projects into reproducible engineering blueprints. Each blueprint explains the problem, product requirements, architecture, implementation path, tests, failure exercises, extension challenges, and shipping checklist.
+<p align="center">
+  <a href="https://github.com/prithishmisra23/build-atlas/actions/workflows/validate.yml"><img src="https://github.com/prithishmisra23/build-atlas/actions/workflows/validate.yml/badge.svg" alt="Validation workflow"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
+  <img src="https://img.shields.io/badge/contributions-welcome-brightgreen" alt="Contributions welcome">
+</p>
 
-> Learn by rebuilding real systems. Verify what you build. Improve it beyond the reference.
+**Build Atlas is an open-source, verification-first catalogue of software projects.** Each project is broken into a practical engineering blueprint: what to build, why it matters, how the system fits together, how to test it, how it fails, and what to improve next.
 
-## Why Build Atlas?
+It is designed for developers who want to move beyond copy-paste projects and understand how real systems are engineered.
 
-The internet has plenty of project lists, tutorials, starter kits, and architecture diagrams. Build Atlas connects them into one reviewable unit: a **Build Blueprint**.
+> **One project. One blueprint. A clear path from idea to a working, tested implementation.**
 
-A blueprint is not complete because its prose looks good. It must include machine-readable metadata, reproducible setup instructions, acceptance criteria, and a verification path.
+## Why this is different
 
-## What every blueprint contains
+Most project lists stop at an idea. Tutorials often hide the engineering decisions. Build Atlas makes those decisions explicit.
 
-| Section | Purpose |
-|---|---|
-| problem.md | User, problem, constraints, success metric |
-| product-spec.md | Scope, user stories, acceptance criteria |
-| architecture.md | Components, data flow, trade-offs, diagram |
-| implementation.md | Milestones and implementation sequence |
-| verification.md | Tests, expected outputs, manual checks |
-| failure-lab.md | Safe failure injection and debugging exercises |
-| extensions.md | Progressive challenges beyond the baseline |
-| ship-checklist.md | Security, operations, deployment readiness |
-| blueprint.yaml | Machine-readable metadata and requirements |
+- **Product thinking:** users, constraints, scope, user stories and acceptance criteria.
+- **System design:** components, data models, data flow and trade-offs.
+- **Build sequence:** milestones that can be implemented incrementally.
+- **Verification:** tests and observable acceptance checks.
+- **Failure engineering:** safe exercises for debugging and resilience.
+- **Next-level challenges:** extensions that turn a basic clone into a stronger system.
 
-## Start here
+## Explore the blueprints
 
-1. Choose a blueprint from blueprints/.
-2. Read problem.md and product-spec.md before opening code.
-3. Draw the architecture yourself.
-4. Implement milestones in order.
-5. Run verification steps.
-6. Complete a failure-lab exercise.
-7. Add one extension that solves a real limitation.
-8. Document what you changed and why.
+| Project | What you'll learn | Level | Status |
+|---|---|---:|---|
+| [URL Shortener](blueprints/url-shortener/) | HTTP, SQL, redirects, input validation | Beginner | Runnable reference |
+| [Background Job Queue](blueprints/job-queue/) | Workers, retries, idempotency, delivery semantics | Intermediate | Blueprint |
+| [Document Q&A / RAG](blueprints/document-qa/) | Ingestion, chunking, retrieval, evaluation | Intermediate | Blueprint |
 
-## Starter blueprints
+The URL shortener includes a runnable Python + SQLite implementation, tests, Docker setup, architecture notes and a threat model. The other projects currently provide structured build specifications; they are not represented as completed implementations.
 
-| Blueprint | Main concepts | Difficulty |
-|---|---|---|
-| URL Shortener | HTTP, relational modelling, caching, redirects | Beginner |
-| Background Job Queue | Workers, retries, idempotency, observability | Intermediate |
-| Document Q&A / RAG | Ingestion, chunking, retrieval, evaluation | Intermediate |
+## Try it in 60 seconds
 
-These are educational reference specifications, not claims of production readiness.
-
-## Quality bar
-
-- **Runnable:** setup commands and prerequisites are explicit.
-- **Verifiable:** acceptance criteria map to tests or observable checks.
-- **Honest:** limitations, costs, and security considerations are documented.
-- **Original:** cite upstream projects and respect their licences.
-- **Maintainable:** small scope, clear ownership, reviewable changes.
-
-## Roadmap
-
-See ROADMAP.md for the progression from a curated catalogue to executable, continuously verified blueprints.
-
-## Contribute
-
-See CONTRIBUTING.md. Good first contributions include fixing an unclear step, adding a missing test, documenting a trade-off, translating a blueprint, or proposing a new project with a narrow scope.
-
-## Licence
-
-MIT for original repository content. Third-party code, assets, datasets, and trademarks remain under their respective licences. See LICENSE.
-
-
-## Atlas CLI
-
-The repository includes a small Python CLI for creating and inspecting blueprint scaffolds. It requires Python 3.10+ and has no runtime dependencies.
-
-Run from the repository root:
+You need Python 3.10+.
 
 ```bash
+git clone https://github.com/prithishmisra23/build-atlas.git
+cd build-atlas
+
+# Browse the catalogue
 python -m atlas.cli list blueprints
+
+# Check blueprint structure
 python -m atlas.cli validate blueprints
-python -m atlas.cli init my-new-project
+
+# Run the URL shortener example
+cd examples/url-shortener
+python app.py
+```
+
+In another terminal:
+
+```bash
+curl -X POST http://127.0.0.1:8000/api/links \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://example.com"}'
+```
+
+Run the tests:
+
+```bash
 python -m unittest discover -s tests -v
 ```
 
-The validator checks required files and basic metadata shape. It is a structural check, not proof that an implementation works.
+The example is for local learning. Do not expose it publicly without adding authentication, rate limiting, abuse controls, TLS, monitoring and operational safeguards. See its [security notes](examples/url-shortener/SECURITY-NOTES.md).
 
-## Runnable reference implementation
+## How a Build Atlas project works
 
-The first executable example is [examples/url-shortener](examples/url-shortener/). It uses Python's standard library and SQLite.
+Every blueprint follows the same structure:
+
+| File | What it answers |
+|---|---|
+| `blueprint.yaml` | What is this project, and what does it require? |
+| `problem.md` | Who has the problem, and why does it matter? |
+| `product-spec.md` | What exactly should be built? |
+| `architecture.md` | How should the system work? |
+| `implementation.md` | What order should you build it in? |
+| `verification.md` | How do you know it works? |
+| `failure-lab.md` | What breaks, and how do you debug it? |
+| `extensions.md` | How can you take it further? |
+| `ship-checklist.md` | What must be checked before shipping? |
+
+## Build your own blueprint
+
+Use the template in `templates/blueprint-template/` and follow the [Blueprint Standard](docs/BLUEPRINT_STANDARD.md).
 
 ```bash
-cd examples/url-shortener
-python app.py
-python -m unittest -v
+python -m atlas.cli init my-project
 ```
-
-This example is educational and explicitly not production-ready. Read its security notes before exposing it to a network.
-
-## Standards and quality
-
-- [Build Blueprint Standard](docs/BLUEPRINT_STANDARD.md)
-- [Quality Bar](docs/QUALITY_BAR.md)
-- [Security Policy](SECURITY.md)
-- [Contributing](CONTRIBUTING.md)
-
 
 ## Learning tracks
 
-Use [TRACKS.md](TRACKS.md) to follow product engineering, backend/distributed systems, applied AI, or systems foundations. Start with [FIRST_ISSUES.md](FIRST_ISSUES.md) if you want to contribute.
+Choose a direction in [TRACKS.md](TRACKS.md):
 
-## Verification levels
+- Product and full-stack engineering
+- Backend and distributed systems
+- Applied AI and retrieval systems
+- Computer science and systems foundations
 
-Read [docs/VERIFICATION_LEVELS.md](docs/VERIFICATION_LEVELS.md) before interpreting a badge or status. Structural checks, passing tests, reproducible setup, and maintainer review are different levels of evidence.
+## Contribute
+
+Build Atlas should grow through useful, reviewed contributions—not filler project counts.
+
+Good first contributions:
+- Add a missing test or edge case.
+- Improve an architecture explanation.
+- Add a new blueprint with verifiable acceptance criteria.
+- Implement a reference project.
+- Document a real failure mode and how to reproduce it.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and browse [FIRST_ISSUES.md](FIRST_ISSUES.md).
+
+If this helps you build better software, **star the repository** so other developers can discover it. If you build something from a blueprint, open an issue or pull request and share what you learned.
+
+## Quality and security
+
+- [Quality bar](docs/QUALITY_BAR.md)
+- [Verification levels](docs/VERIFICATION_LEVELS.md)
+- [Security model](docs/SECURITY_MODEL.md)
+- [Security reporting policy](SECURITY.md)
+
+A documented blueprint is not automatically a verified implementation. Build Atlas distinguishes structural validation, passing tests, reproducible setup and maintainer review. Check the stated verification level before relying on a project.
+
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md) for planned work. The direction is a larger catalogue of executable, continuously verified engineering projects.
+
+## Licence
+
+Original repository content is licensed under the [MIT License](LICENSE). Third-party code, assets, datasets and trademarks remain under their respective licences.
