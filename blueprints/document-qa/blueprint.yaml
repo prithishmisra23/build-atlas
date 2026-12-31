@@ -1,25 +1,25 @@
 id: document-qa
 title: Build a document question-answering system
-summary: Build retrieval-augmented Q&A that answers from a controlled corpus with source references.
+summary: Build a local document retrieval and grounded question-answering pipeline with citations, abstention, and a reproducible evaluation set.
 difficulty: intermediate
 topics:
   - document ingestion
-  - embeddings
-  - vector search
+  - text chunking
+  - lexical retrieval
+  - source attribution
   - retrieval evaluation
-  - LLM evaluation
-estimated_hours: 20
+estimated_hours: 12
 prerequisites:
   - Python basics
-  - HTTP APIs
-  - Basic SQL
+  - Basic data structures
 deliverables:
-  - Document ingestion pipeline
-  - Search and retrieval endpoint
-  - Answer endpoint with source references
+  - Markdown corpus loader and overlapping chunker
+  - Ranked lexical retrieval with source identifiers
+  - Extractive answer output with citations and abstention
+  - Labelled evaluation set and test suite
 verification:
-  - Answers cite retrieved source chunks
-  - Unknown answers abstain without fabricated citations
-  - Retrieval quality is measured
-reference_implementation: false
-status: specification
+  - Relevant questions retrieve the expected source
+  - Unknown questions abstain without fabricated citations
+  - Unit tests and evaluation run without external services
+reference_implementation: true
+status: reference-implementation
