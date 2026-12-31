@@ -67,7 +67,7 @@ def command_validate(args: argparse.Namespace) -> int:
                 print(f"FAIL {folder.name}: {error}")
         else:
             print(f"PASS {folder.name}")
-    print(f"\\n{len(folders)} blueprint(s) checked; {'issues found' if failed else 'structure looks good'}.")
+    print(f"\n{len(folders)} blueprint(s) checked; {'issues found' if failed else 'structure looks good'}.")
     return 1 if failed else 0
 
 def command_list(args: argparse.Namespace) -> int:
