@@ -1,0 +1,24 @@
+id: url-shortener
+title: Build a URL shortener
+summary: Build a service that turns long URLs into short links and redirects visitors safely.
+difficulty: beginner
+topics:
+  - HTTP
+  - REST APIs
+  - relational databases
+  - validation
+  - caching
+estimated_hours: 8
+prerequisites:
+  - Basic programming
+  - HTTP fundamentals
+deliverables:
+  - API to create a short link
+  - Redirect endpoint
+  - Basic analytics
+verification:
+  - Invalid schemes are rejected
+  - Redirect resolves to original URL
+  - Unknown and expired links return documented responses
+reference_implementation: false
+status: specification
