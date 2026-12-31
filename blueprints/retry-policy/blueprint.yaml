@@ -1,0 +1,21 @@
+id: retry-policy
+title: Build a bounded retry policy
+summary: Transient failures need controlled retries, while unbounded or unsafe retries can amplify outages and duplicate side effects.
+difficulty: beginner
+topics:
+  - reliability
+  - backoff
+  - distributed systems
+estimated_hours: 3
+prerequisites:
+  - Python fundamentals
+deliverables:
+  - A working local implementation
+  - Deterministic automated tests
+  - Documented limitations and threat model
+verification:
+  - Automated tests pass
+  - Invalid and boundary inputs are handled
+  - Limitations are documented
+reference_implementation: true
+status: reference-implementation
