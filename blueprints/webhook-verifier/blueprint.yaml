@@ -1,0 +1,21 @@
+id: webhook-verifier
+title: Build a webhook signature verifier
+summary: Webhook receivers need to verify that payloads came from a trusted sender and were not modified in transit.
+difficulty: intermediate
+topics:
+  - cryptography
+  - webhooks
+  - security
+estimated_hours: 5
+prerequisites:
+  - Python fundamentals
+deliverables:
+  - A working local implementation
+  - Deterministic automated tests
+  - Documented limitations and threat model
+verification:
+  - Automated tests pass
+  - Invalid and boundary inputs are handled
+  - Limitations are documented
+reference_implementation: true
+status: reference-implementation
