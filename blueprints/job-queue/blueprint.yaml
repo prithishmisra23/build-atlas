@@ -1,0 +1,25 @@
+id: job-queue
+title: Build a background job queue
+summary: Build a worker system that accepts jobs, retries failures, and prevents duplicate side effects.
+difficulty: intermediate
+topics:
+  - queues
+  - concurrency
+  - retries
+  - idempotency
+  - observability
+estimated_hours: 18
+prerequisites:
+  - HTTP APIs
+  - SQL fundamentals
+  - Basic concurrency
+deliverables:
+  - Job submission API
+  - Worker process
+  - Retry and dead-letter handling
+verification:
+  - Failed jobs retry within configured limits
+  - Duplicate delivery is safe with idempotency
+  - Dead-letter jobs can be inspected
+reference_implementation: false
+status: specification
