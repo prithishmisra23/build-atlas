@@ -24,10 +24,10 @@ class AtlasCliTests(unittest.TestCase):
             errors = validate(folder)
             self.assertTrue(any("empty required file" in item for item in errors))
 
-    def test_real_catalogue_contains_four_projects(self):
+    def test_real_catalogue_contains_ten_projects(self):
         root = Path(__file__).resolve().parents[1] / "blueprints"
         entries = build_catalogue(root)
-        self.assertEqual(len(entries), 4)
+        self.assertEqual(len(entries), 10)
         self.assertIn("document question-answering", render_markdown(entries))
 
 if __name__ == "__main__":
