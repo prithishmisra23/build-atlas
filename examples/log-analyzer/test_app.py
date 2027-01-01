@@ -18,6 +18,17 @@ class LogTests(unittest.TestCase):
         self.assertEqual(report["malformed"], 2)
         self.assertEqual(report["total"], 1)
 
+    def test_invalid_latency_does_not_partially_count_record(self):
+        report=analyze(['{"level":"ERROR","status":500,"latency_ms":-1}'])
+        self.assertEqual(report["total"], 0)
+        self.assertEqual(report["statuses"], {})
+        self.assertEqual(report["malformed"], 1)
+
+    def test_non_finite_latency_is_rejected(self):
+        report=analyze(['{"level":"INFO","latency_ms":1e999}'])
+        self.assertEqual(report["total"], 0)
+        self.assertEqual(report["malformed"], 1)
+
     def test_empty_input(self):
         report=analyze([])
         self.assertIsNone(report["latency_avg_ms"])
