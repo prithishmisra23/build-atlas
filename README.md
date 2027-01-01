@@ -146,7 +146,7 @@ A documented blueprint is not automatically a verified implementation. Build Atl
 
 ## Documentation website
 
-A searchable, dependency-free project catalogue is available in [docs-site/](docs-site/). Preview it locally with `python -m http.server 8080 --directory docs-site`. To publish it, set the repository's Pages source to **GitHub Actions** once; see the [deployment guide](docs-site/DEPLOYMENT.md).
+A searchable, dependency-free project catalogue is available in [docs-site/](docs-site/). Preview it locally with `python -m http.server 8080 --directory docs-site`. To publish it, set the repository's Pages source to **GitHub Actions** once, then manually run the Deploy Build Atlas docs workflow; see the [deployment guide](docs-site/DEPLOYMENT.md).
 
 ## Benchmarks and integration tests
 
