@@ -4,6 +4,7 @@ import json
 import platform
 import sys
 import time
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples" / "rate-limiter"))
@@ -23,15 +24,16 @@ def main():
     if args.operations <= 0 or args.keys <= 0:
         parser.error("operations and keys must be positive")
 
-    limiter = SlidingWindowLimiter(str(Path(tempfile.mkdtemp()) / "rate.db"), limit=1000, window_seconds=60)
-    samples = []
-    started = time.perf_counter()
-    for index in range(args.operations):
-        key = f"key-{index % args.keys}"
-        before = time.perf_counter_ns()
-        limiter.check(key, now=100.0)
-        samples.append((time.perf_counter_ns() - before) / 1_000_000)
-    elapsed = time.perf_counter() - started
+    with tempfile.TemporaryDirectory() as directory:
+        limiter = SlidingWindowLimiter(str(Path(directory) / "rate.db"), limit=1000, window_seconds=60)
+        samples = []
+        started = time.perf_counter()
+        for index in range(args.operations):
+            key = f"key-{index % args.keys}"
+            before = time.perf_counter_ns()
+            limiter.check(key, now=100.0)
+            samples.append((time.perf_counter_ns() - before) / 1_000_000)
+        elapsed = time.perf_counter() - started
     print(json.dumps({
         "benchmark": "python-sliding-window-rate-limiter",
         "python": sys.version.split()[0],
