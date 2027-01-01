@@ -2,7 +2,6 @@
 import argparse
 import json
 import platform
-import statistics
 import sys
 import time
 from pathlib import Path
@@ -24,13 +23,13 @@ def main():
     if args.operations <= 0 or args.keys <= 0:
         parser.error("operations and keys must be positive")
 
-    limiter = SlidingWindowLimiter(limit=1000, window_seconds=60)
+    limiter = SlidingWindowLimiter(str(Path(tempfile.mkdtemp()) / "rate.db"), limit=1000, window_seconds=60)
     samples = []
     started = time.perf_counter()
     for index in range(args.operations):
         key = f"key-{index % args.keys}"
         before = time.perf_counter_ns()
-        limiter.allow(key, now=100.0)
+        limiter.check(key, now=100.0)
         samples.append((time.perf_counter_ns() - before) / 1_000_000)
     elapsed = time.perf_counter() - started
     print(json.dumps({
