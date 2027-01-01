@@ -144,6 +144,14 @@ If this helps you build better software, **star the repository** so other develo
 
 A documented blueprint is not automatically a verified implementation. Build Atlas distinguishes structural validation, passing tests, reproducible setup and maintainer review. Check the stated verification level before relying on a project.
 
+## Documentation website
+
+A searchable, dependency-free project catalogue is available in [docs-site/](docs-site/). Preview it locally with `python -m http.server 8080 --directory docs-site`. To publish it, set the repository's Pages source to **GitHub Actions** once; see the [deployment guide](docs-site/DEPLOYMENT.md).
+
+## Benchmarks and integration tests
+
+Cross-connection HTTP/SQLite and multi-worker queue integration tests run in CI. Reproducible microbenchmark harnesses report throughput and p50/p95/p99 latency; see [benchmarks/](benchmarks/README.md). Treat results as machine-specific diagnostics, not production capacity claims.
+
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md) for planned work.
