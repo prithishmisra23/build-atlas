@@ -1,12 +1,15 @@
 # Publish the documentation site
 
-The static site is ready for GitHub Pages and is deployed by `.github/workflows/deploy-docs.yml` whenever `docs-site/**` changes on `main`.
+The static site is ready for GitHub Pages. The deployment workflow is intentionally manual because enabling Pages is a repository-level setting that requires an owner action.
 
 ## One-time repository setting
 
-In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow then publishes the contents of `docs-site/`.
+1. Open the repository's **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Open the **Actions → Deploy Build Atlas docs** workflow.
+4. Select **Run workflow** on the `main` branch.
 
-After the first successful deployment, the Pages environment URL appears on the workflow run and in the repository's Pages settings.
+The workflow uploads only the contents of `docs-site/`. After a successful run, the Pages environment URL appears in the workflow run and repository Pages settings. Re-run the workflow after later site changes.
 
 ## Local preview
 
