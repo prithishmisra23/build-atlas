@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://github.com/prithishmisra23/build-atlas/actions/workflows/validate.yml"><img src="https://github.com/prithishmisra23/build-atlas/actions/workflows/validate.yml/badge.svg" alt="Validation workflow"></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B-blue" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/Java-17%2B-orange" alt="Java 17+">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
   <img src="https://img.shields.io/badge/contributions-welcome-brightgreen" alt="Contributions welcome">
 </p>
@@ -33,54 +34,58 @@ Most project lists stop at an idea. Tutorials often hide the engineering decisio
 | Project | What you'll learn | Level | Status |
 |---|---|---:|---|
 | [URL Shortener](blueprints/url-shortener/) | HTTP, SQL, redirects, input validation | Beginner | Runnable reference |
-| [Sliding-Window Rate Limiter](blueprints/rate-limiter/) | Algorithms, atomic writes, HTTP 429, concurrency | Intermediate | Runnable reference |
-| [Background Job Queue](blueprints/job-queue/) | Workers, retries, idempotency, delivery semantics | Intermediate | Runnable reference |
-| [Document Q&A](blueprints/document-qa/) | Ingestion, chunking, lexical retrieval, citations, abstention, evaluation | Intermediate | Runnable reference |
-| [TTL + LRU Cache](blueprints/ttl-cache/) | Expiration, eviction and thread safety | Beginner | Runnable reference |
-| [Circuit Breaker](blueprints/circuit-breaker/) | Resilience state machine and recovery probe | Intermediate | Runnable reference |
-| [Webhook Verifier](blueprints/webhook-verifier/) | HMAC, constant-time comparison and timestamp checks | Intermediate | Runnable reference |
-| [JSONL Log Analyzer](blueprints/log-analyzer/) | Structured logs and latency summaries | Beginner | Runnable reference |
-| [Retry Policy](blueprints/retry-policy/) | Bounded exponential backoff and retry predicates | Beginner | Runnable reference |
-| [Configuration Loader](blueprints/config-loader/) | Defaults, environment precedence and validation | Beginner | Runnable reference |
+| [Sliding-Window Rate Limiter](blueprints/rate-limiter/) | Algorithms, atomic writes, HTTP 429, concurrency | Intermediate | Python + Java |
+| [Background Job Queue](blueprints/job-queue/) | Workers, retries, idempotency, delivery semantics | Intermediate | Runnable Python reference |
+| [Document Q&A](blueprints/document-qa/) | Ingestion, chunking, lexical retrieval, citations, abstention, evaluation | Intermediate | Runnable Python reference |
+| [TTL + LRU Cache](blueprints/ttl-cache/) | Expiration, eviction and thread safety | Beginner | Python + Java |
+| [Circuit Breaker](blueprints/circuit-breaker/) | Resilience state machine and recovery probe | Intermediate | Python + Java |
+| [Webhook Verifier](blueprints/webhook-verifier/) | HMAC, constant-time comparison and timestamp checks | Intermediate | Runnable Python reference |
+| [JSONL Log Analyzer](blueprints/log-analyzer/) | Structured logs and latency summaries | Beginner | Runnable Python reference |
+| [Retry Policy](blueprints/retry-policy/) | Bounded exponential backoff and retry predicates | Beginner | Runnable Python reference |
+| [Configuration Loader](blueprints/config-loader/) | Defaults, environment precedence and validation | Beginner | Runnable Python reference |
 
-Build Atlas now contains **10 runnable Python reference projects**, each with a full nine-part blueprint. The Document Q&A implementation is deliberately dependency-free and extractive: it demonstrates retrieval and grounding without claiming to be a generative LLM product.
+Build Atlas currently contains **10 runnable Python reference projects and 3 Java reference ports**. The Java ports cover the rate limiter, TTL + LRU cache and circuit breaker. They use only the JDK and include deterministic executable tests. The Document Q&A implementation is deliberately dependency-free and extractive: it demonstrates retrieval and grounding without claiming to be a generative LLM product.
 
-Every project includes a runnable example, automated tests, a threat-model note and a full blueprint. Browse the [generated catalogue](catalogue/README.md) for difficulty, estimated effort and topics.
+Every blueprint includes a practical engineering specification and verification guidance. Runnable implementations include local tests and documented limitations. Browse the [generated catalogue](catalogue/README.md) for difficulty, estimated effort and topics, and the [runnable examples index](examples/README.md) for commands.
 
 ## Try it in 60 seconds
 
-You need Python 3.10+.
+You need Python 3.10+ for the catalogue and Python references.
 
-    git clone https://github.com/prithishmisra23/build-atlas.git
-    cd build-atlas
-    python -m atlas.cli list blueprints
-    python -m atlas.cli validate blueprints
+```sh
+git clone https://github.com/prithishmisra23/build-atlas.git
+cd build-atlas
+python -m atlas.cli list blueprints
+python -m atlas.cli validate blueprints
+```
 
 Run the URL shortener:
 
-    cd examples/url-shortener
-    python app.py
-
-Run the rate limiter:
-
-    cd examples/rate-limiter
-    python app.py --limit 5 --window 60
-
-Run the durable job queue tests:
-
-    cd examples/job-queue
-    python -m unittest -v
+```sh
+cd examples/url-shortener
+python app.py
+```
 
 Run Document Q&A:
 
-    cd examples/document-qa
-    python app.py ask "What should a system do when evidence is missing?"
-    python app.py evaluate
-    python -m unittest -v
+```sh
+cd examples/document-qa
+python app.py ask "What should a system do when evidence is missing?"
+python app.py evaluate
+python -m unittest -v
+```
 
-Each example has its own README and threat model. The examples are for local learning. Do not expose them publicly without adding appropriate authentication, abuse controls, TLS, monitoring and operational safeguards.
+Run a Java reference (Java 17+):
 
-See the [runnable examples index](examples/README.md) for each implementation's test command.\n\n## How a Build Atlas project works
+```sh
+cd examples-java/rate-limiter
+javac -d out src/main/java/RateLimiter.java src/test/java/RateLimiterTest.java
+java -cp out RateLimiterTest
+```
+
+Each example has its own README and threat-model or limitations notes. These are learning references. Do not expose them publicly without adding appropriate authentication, abuse controls, TLS, monitoring and operational safeguards.
+
+## How a Build Atlas project works
 
 Every blueprint follows the same structure:
 
@@ -100,7 +105,9 @@ Every blueprint follows the same structure:
 
 Use the template in templates/blueprint-template/ and follow the [Blueprint Standard](docs/BLUEPRINT_STANDARD.md).
 
-    python -m atlas.cli init my-project
+```sh
+python -m atlas.cli init my-project
+```
 
 ## Learning tracks
 
@@ -118,7 +125,7 @@ Good first contributions:
 - Add a missing test or edge case.
 - Improve an architecture explanation.
 - Add a new blueprint with verifiable acceptance criteria.
-- Implement a reference project.
+- Implement a reference project in another language.
 - Document a real failure mode and how to reproduce it.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and browse [FIRST_ISSUES.md](FIRST_ISSUES.md).
