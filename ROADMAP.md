@@ -15,8 +15,8 @@
 - [x] Add deterministic Java tests and CI execution for the three Java ports.
 - [ ] Add Java ports for the durable job queue and URL shortener.
 - [ ] Add a semantic/hybrid retrieval variant with a separately measured evaluation baseline.
-- [ ] Add integration-level tests across service boundaries.
-- [ ] Add reproducible performance benchmarks with workload and hardware context.
+- [x] Add integration-level tests across HTTP/SQLite and multi-worker queue boundaries.
+- [x] Add reproducible microbenchmark harnesses with workload, runtime, platform and latency percentiles.
 
 ## Learning workflow
 - [x] Publish product engineering, backend, AI and systems tracks.
@@ -37,7 +37,7 @@
 - [x] Add CI coverage for all ten Python runnable references.
 - [x] Add CI coverage for three Java reference ports.
 - [ ] Publish verification reports from CI.
-- [ ] Publish a browsable documentation website.
+- [x] Build a searchable static documentation site and GitHub Pages deployment workflow (requires one-time Pages source configuration).
 - [ ] Explore sandboxed, opt-in execution of contributed examples.
 
 ## Non-goals
