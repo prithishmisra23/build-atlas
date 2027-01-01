@@ -1,6 +1,8 @@
 # Runnable examples
 
-Build Atlas maintains ten Python reference implementations. Each directory includes a local README, tests and a threat-model note.
+Build Atlas maintains ten Python reference implementations and three Java reference ports. Each implementation includes local run instructions and executable checks.
+
+## Python references
 
 | Example | Core concept | Run tests |
 |---|---|---|
@@ -15,11 +17,21 @@ Build Atlas maintains ten Python reference implementations. Each directory inclu
 | [Retry Policy](retry-policy/) | Bounded exponential backoff | `cd retry-policy && python -m unittest -v` |
 | [Configuration Loader](config-loader/) | Precedence and startup validation | `cd config-loader && python -m unittest -v` |
 
-## Run all example tests
+## Java reference ports
+
+These are dependency-free Java 17+ implementations with deterministic executable tests.
+
+| Example | Core concept | Run |
+|---|---|---|
+| [Sliding-window rate limiter](../examples-java/rate-limiter/) | Per-key rolling window and synchronized admission | `cd examples-java/rate-limiter && javac -d out src/main/java/RateLimiter.java src/test/java/RateLimiterTest.java && java -cp out RateLimiterTest` |
+| [TTL + LRU cache](../examples-java/ttl-cache/) | Expiration and access-order eviction | `cd examples-java/ttl-cache && javac -d out src/main/java/TtlLruCache.java src/test/java/TtlLruCacheTest.java && java -cp out TtlLruCacheTest` |
+| [Circuit breaker](../examples-java/circuit-breaker/) | CLOSED/OPEN/HALF_OPEN recovery state machine | `cd examples-java/circuit-breaker && javac -d out src/main/java/CircuitBreaker.java src/test/java/CircuitBreakerTest.java && java -cp out CircuitBreakerTest` |
+
+## Run all Python example tests
 
 From the repository root:
 
-```bash
+```sh
 for d in examples/*; do
   if [ -f "$d/test_app.py" ] || [ -f "$d/test_queue.py" ]; then
     echo "== $d =="
@@ -28,4 +40,4 @@ for d in examples/*; do
 done
 ```
 
-All examples are educational reference implementations. Read the local threat model before adapting any example for a networked or production environment.
+All examples are educational reference implementations. Read the local threat model and limitations before adapting any example for a networked or production environment.
