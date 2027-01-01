@@ -80,7 +80,20 @@ Run Document Q&A:
 
 Each example has its own README and threat model. The examples are for local learning. Do not expose them publicly without adding appropriate authentication, abuse controls, TLS, monitoring and operational safeguards.
 
-See the [runnable examples index](examples/README.md) for each implementation's test command.\n\n## How a Build Atlas project works
+See the [runnable examples index](examples/README.md) for each implementation's test command.\n\n
+
+## Java reference implementations
+
+The repository also includes dependency-free Java 21 implementations of three backend patterns: a concurrent sliding-window rate limiter, a capped exponential retry policy with deterministic jitter injection, and a circuit breaker with a single half-open probe.
+
+Run their tests:
+
+    cd java
+    sh scripts/test-all.sh
+
+See [Java implementation notes](java/README.md). These are single-process learning references; distributed deployments require shared coordination and atomic state.
+
+## How a Build Atlas project works
 
 Every blueprint follows the same structure:
 
