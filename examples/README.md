@@ -27,6 +27,10 @@ These are dependency-free Java 17+ implementations with deterministic executable
 | [TTL + LRU cache](../examples-java/ttl-cache/) | Expiration and access-order eviction | `cd examples-java/ttl-cache && javac -d out src/main/java/TtlLruCache.java src/test/java/TtlLruCacheTest.java && java -cp out TtlLruCacheTest` |
 | [Circuit breaker](../examples-java/circuit-breaker/) | CLOSED/OPEN/HALF_OPEN recovery state machine | `cd examples-java/circuit-breaker && javac -d out src/main/java/CircuitBreaker.java src/test/java/CircuitBreakerTest.java && java -cp out CircuitBreakerTest` |
 
+## Integration coverage
+
+The URL shortener integration suite exercises the HTTP API, SQLite persistence, statistics and redirects end-to-end. The job queue integration suite checks concurrent worker claims, lease ownership and idempotency across independent client instances. Both suites are included in CI.
+
 ## Run all Python example tests
 
 From the repository root:
