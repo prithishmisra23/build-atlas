@@ -160,3 +160,14 @@ jobs:
           python-version: "3.12"
       - name: Run config-loader tests
         run: python -m unittest -v
+
+  java-reference-implementations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compile and test Java references
+        run: sh java/scripts/test-all.sh
