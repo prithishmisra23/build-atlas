@@ -201,3 +201,16 @@ jobs:
         run: |
           python benchmarks/bench_rate_limiter.py --operations 100 --keys 10
           python benchmarks/bench_job_queue.py --operations 25
+
+  idempotency-store-reference:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/idempotency-store
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run idempotency store tests
+        run: python -m unittest -v
