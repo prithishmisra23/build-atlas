@@ -4,6 +4,7 @@ Generated from `blueprints/*/blueprint.yaml`. Regenerate with `python -m atlas.c
 
 | Project | Level | Hours | Status | Topics |
 |---|---:|---:|---|---|
+| [Build an idempotency key store](../blueprints/idempotency-store/) | intermediate | 5 | reference-implementation | backend engineering, API reliability, SQLite transactions, concurrency |
 | [Build a circuit breaker](../blueprints/circuit-breaker/) | intermediate | 5 | reference-implementation | resilience, state machines, concurrency |
 | [Build a validated configuration loader](../blueprints/config-loader/) | beginner | 3 | reference-implementation | configuration, validation, platform engineering |
 | [Build a document question-answering system](../blueprints/document-qa/) | intermediate | 12 | reference-implementation | document ingestion, text chunking, lexical retrieval, source attribution, retrieval evaluation |
