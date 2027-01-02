@@ -43,8 +43,9 @@ Most project lists stop at an idea. Tutorials often hide the engineering decisio
 | [JSONL Log Analyzer](blueprints/log-analyzer/) | Structured logs and latency summaries | Beginner | Runnable Python reference |
 | [Retry Policy](blueprints/retry-policy/) | Bounded exponential backoff and retry predicates | Beginner | Runnable Python reference |
 | [Configuration Loader](blueprints/config-loader/) | Defaults, environment precedence and validation | Beginner | Runnable Python reference |
+| [Idempotency Key Store](blueprints/idempotency-store/) | Duplicate request prevention, leases, replay and concurrency | Intermediate | Runnable Python reference |
 
-Build Atlas currently contains **10 runnable Python reference projects and 3 Java reference ports**. The Java ports cover the rate limiter, TTL + LRU cache and circuit breaker. They use only the JDK and include deterministic executable tests. The Document Q&A implementation is deliberately dependency-free and extractive: it demonstrates retrieval and grounding without claiming to be a generative LLM product.
+Build Atlas currently contains **11 runnable Python reference projects and 3 Java reference ports**. The Java ports cover the rate limiter, TTL + LRU cache and circuit breaker. They use only the JDK and include deterministic executable tests. The Document Q&A implementation is deliberately dependency-free and extractive: it demonstrates retrieval and grounding without claiming to be a generative LLM product.
 
 Every blueprint includes a practical engineering specification and verification guidance. Runnable implementations include local tests and documented limitations. Browse the [generated catalogue](catalogue/README.md) for difficulty, estimated effort and topics, and the [runnable examples index](examples/README.md) for commands.
 
@@ -64,6 +65,13 @@ Run the URL shortener:
 ```sh
 cd examples/url-shortener
 python app.py
+```
+
+Run the idempotency-key store (useful for payment, checkout and order APIs):
+
+```sh
+cd examples/idempotency-store
+python -m unittest -v
 ```
 
 Run Document Q&A:
