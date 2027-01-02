@@ -1,0 +1,23 @@
+id: idempotency-store
+title: Build an idempotency key store
+summary: Prevent duplicate API side effects when clients retry requests after timeouts, connection loss or ambiguous responses.
+difficulty: intermediate
+topics:
+  - backend engineering
+  - API reliability
+  - SQLite transactions
+  - concurrency
+estimated_hours: 5
+prerequisites:
+  - Python fundamentals
+  - Basic SQL and HTTP knowledge
+deliverables:
+  - A persistent idempotency-key store
+  - Deterministic replay and concurrency tests
+  - Documented lease and exactly-once limitations
+verification:
+  - Completed requests replay the stored response
+  - Key reuse with a different request hash is rejected
+  - Concurrent claims and expired leases are handled safely
+reference_implementation: true
+status: reference-implementation
