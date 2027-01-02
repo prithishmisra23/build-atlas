@@ -8,9 +8,9 @@
 - [x] Add automated secret scanning workflow.
 
 ## Runnable engineering projects
-- [x] Publish ten full blueprints with runnable references: URL shortener, rate limiter, job queue, Document Q&A, TTL/LRU cache, circuit breaker, webhook verifier, log analyzer, retry policy and configuration loader.
-- [x] Add architecture diagrams to all ten blueprints.
-- [x] Add tests and threat-model notes for all ten Python runnable references.
+- [x] Publish eleven full blueprints with runnable references: URL shortener, rate limiter, job queue, Document Q&A, TTL/LRU cache, circuit breaker, webhook verifier, log analyzer, retry policy, configuration loader and idempotency key store.
+- [x] Add architecture diagrams to all eleven blueprints.
+- [x] Add tests and threat-model notes for all eleven Python runnable references.
 - [x] Add Java 17+ reference ports for the sliding-window rate limiter, TTL/LRU cache and circuit breaker.
 - [x] Add deterministic Java tests and CI execution for the three Java ports.
 - [ ] Add Java ports for the durable job queue and URL shortener.
@@ -34,7 +34,7 @@
 ## Tooling
 - [x] Add CLI to initialise and validate blueprints.
 - [x] Generate JSON and Markdown catalogues from metadata.
-- [x] Add CI coverage for all ten Python runnable references.
+- [x] Add CI coverage for all eleven Python runnable references.
 - [x] Add CI coverage for three Java reference ports.
 - [ ] Publish verification reports from CI.
 - [x] Build a searchable static documentation site and GitHub Pages deployment workflow (requires one-time Pages source configuration).
