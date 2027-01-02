@@ -1,6 +1,6 @@
 # Runnable examples
 
-Build Atlas maintains ten Python reference implementations and three Java reference ports. Each implementation includes local run instructions and executable checks.
+Build Atlas maintains eleven Python reference implementations and three Java reference ports. Each implementation includes local run instructions and executable checks.
 
 ## Python references
 
@@ -16,6 +16,7 @@ Build Atlas maintains ten Python reference implementations and three Java refere
 | [JSONL Log Analyzer](log-analyzer/) | Structured log aggregation | `cd log-analyzer && python -m unittest -v` |
 | [Retry Policy](retry-policy/) | Bounded exponential backoff | `cd retry-policy && python -m unittest -v` |
 | [Configuration Loader](config-loader/) | Precedence and startup validation | `cd config-loader && python -m unittest -v` |
+| [Idempotency Key Store](idempotency-store/) | Duplicate request prevention, leases and response replay | `cd idempotency-store && python -m unittest -v` |
 
 ## Java reference ports
 
