@@ -5,6 +5,7 @@ import json
 import sqlite3
 import time
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Callable, Any
 
@@ -37,10 +38,14 @@ class IdempotencyStore:
                 )
             """)
 
+    @contextmanager
     def _connect(self):
         db = sqlite3.connect(self.database, timeout=10, isolation_level=None)
-        db.execute("PRAGMA busy_timeout=10000")
-        return db
+        try:
+            db.execute("PRAGMA busy_timeout=10000")
+            yield db
+        finally:
+            db.close()
 
     def execute(self, key: str, request_hash: str,
                 operation: Callable[[], Any]) -> Any:
